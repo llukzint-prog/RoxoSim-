@@ -3,46 +3,28 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RoxoSim • Banco demonstrativo</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#7027b8">
 <style>
-:root{--p:#7027b8;--p2:#4b1684;--bg:#f5f2f8;--ink:#21172a;--muted:#786f80;--line:#ece6f0;--green:#16834c;--red:#bd3c4c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer}
-.app{max-width:540px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:86px}
-header{background:linear-gradient(145deg,#7027b8,#42116f);color:white;padding:22px 20px 25px;border-radius:0 0 25px 25px}
-.headrow{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:23px;letter-spacing:-.7px}.demo{font-size:9px;font-weight:900;letter-spacing:1px;border:1px solid #ffffff88;border-radius:20px;padding:7px 10px}
-.profile{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#ffffff25;display:grid;place-items:center;font-weight:800}
-.header-icons{display:flex;gap:17px;font-size:21px}.iconbtn{border:0;background:transparent;color:inherit;font-size:21px;padding:3px}
-.greeting{margin-top:25px;font-size:14px;opacity:.9}.balance-label{display:flex;justify-content:space-between;align-items:center;margin-top:19px;font-size:13px;opacity:.9}.balance{font-size:35px;font-weight:850;letter-spacing:-1px;margin-top:5px}.header-foot{font-size:11px;opacity:.76;margin-top:5px}
-main{padding:16px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:2px}
-.quick button{background:white;border:0;border-radius:16px;padding:13px 4px 12px;box-shadow:0 3px 12px #2613330a;color:var(--ink);font-size:11px;font-weight:750}
-.quick i{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:50%;background:#f1e8f8;color:var(--p);font-style:normal;font-size:21px}
-.panel{background:white;border-radius:18px;padding:17px;margin-top:15px;box-shadow:0 3px 13px #26133309}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel h3{font-size:15px;margin:0}.link{border:0;background:none;color:var(--p);font-weight:800;font-size:12px}
-.shortcut{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}.shortcut:last-child{border:0;padding-bottom:0}.bubble{width:39px;height:39px;border-radius:13px;background:#f3edf8;color:var(--p);display:grid;place-items:center;font-size:18px}.shortcut strong{font-size:13px}.muted{font-size:11px;color:var(--muted);margin-top:4px}
-.fakecard{border-radius:17px;background:linear-gradient(130deg,#6825a9,#35105d);color:white;padding:18px;height:164px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.fakecard:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 22px #ffffff0a,0 0 0 45px #ffffff08}
-.cardbrand{font-size:19px;font-weight:900}.cardnum{font-size:17px;letter-spacing:2px}.cardbottom{display:flex;justify-content:space-between;align-items:end;font-size:11px}.cardbottom b{font-size:18px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row strong{font-size:13px}.amount{font-size:13px;font-weight:850;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}
-.notice{font-size:10px;line-height:1.45;color:#725b17;background:#fff8df;border:1px solid #f0e3b1;border-radius:12px;padding:11px;margin:15px 0}
-.page{display:none}.page.active{display:block}.page-title{font-size:22px;font-weight:850;margin:10px 2px 5px}.page-sub{font-size:12px;color:var(--muted);margin:0 2px 14px}
-nav{position:fixed;z-index:3;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));max-width:540px;margin:auto}
-nav button{border:0;background:none;color:#83798c;font-size:10px;font-weight:750;min-width:64px}nav button span{display:block;font-size:21px;margin-bottom:4px}nav button.active{color:var(--p)}
-.primary,.secondary,.danger{border:0;border-radius:12px;padding:14px;width:100%;font-size:13px;font-weight:850;margin-top:9px}.primary{background:var(--p);color:white}.secondary{background:#f2eaf8;color:var(--p)}.danger{background:#fff0f1;color:var(--red)}
-input,select{width:100%;border:1px solid #e4dce9;border-radius:11px;padding:13px;font-size:15px;margin:7px 0 12px;background:white;color:var(--ink)}
-.modal{display:none;position:fixed;inset:0;background:#160b20a8;z-index:5;align-items:flex-end;justify-content:center;padding:12px}.dialog{background:white;border-radius:22px 22px 16px 16px;padding:22px;width:100%;max-width:510px}.dialog h2{font-size:19px;margin:0 0 7px}.dialog p{font-size:12px;color:var(--muted);margin:0 0 12px}.close{float:right;border:0;background:#f2edf5;border-radius:50%;width:30px;height:30px;font-size:18px}
-.toast{display:none;position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#24172c;color:white;padding:12px 17px;border-radius:30px;font-size:12px;z-index:8;white-space:nowrap;box-shadow:0 5px 18px #0002}
-.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
-@media(min-width:600px){body{padding:16px 0}.app{border-radius:24px;overflow:hidden;box-shadow:0 10px 40px #28153818}nav{bottom:16px;border-radius:0 0 24px 24px}}
+:root{--purple:#820ad1;--purple-dark:#6500a8;--bg:#f7f7f8;--ink:#191919;--muted:#77777d;--line:#e9e9ed;--green:#16834c;--red:#c53d55;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Inter,Roboto,Arial,sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer}.app{max-width:540px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:88px}
+header{background:var(--purple);color:#fff;padding:22px 21px 27px;border-radius:0 0 0 0}.headrow{display:flex;align-items:center;justify-content:space-between}.profile{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-weight:850;border:1px solid #ffffff55}.brand{font-weight:850;font-size:20px;letter-spacing:-.5px}.demo{font-size:9px;font-weight:900;letter-spacing:.8px;border:1px solid #ffffff88;border-radius:20px;padding:6px 9px}.header-icons{display:flex;gap:13px}.iconbtn{border:0;background:transparent;color:inherit;font-size:22px;padding:3px}.greeting{margin-top:27px;font-size:15px;font-weight:650}.balance-label{display:flex;justify-content:space-between;align-items:center;margin-top:19px;font-size:13px;opacity:.92}.balance{font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:6px}.header-foot{font-size:10px;opacity:.78;margin-top:6px}
+main{padding:0 17px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0 18px}.quick button{background:transparent;border:0;border-radius:14px;padding:7px 2px 8px;color:var(--ink);font-size:11px;font-weight:700}.quick i{display:grid;place-items:center;width:51px;height:51px;margin:0 auto 8px;border-radius:50%;background:#eee0f8;color:var(--purple);font-style:normal;font-size:24px;font-weight:500}.panel{background:var(--white);border-radius:17px;padding:18px;margin-top:13px;box-shadow:0 1px 3px #17171b0a}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel h3{font-size:15px;margin:0;font-weight:750}.link{border:0;background:none;color:var(--purple);font-weight:750;font-size:12px}.shortcut{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}.shortcut:last-child{border:0;padding-bottom:0}.bubble{width:41px;height:41px;border-radius:50%;background:#f1e7f8;color:var(--purple);display:grid;place-items:center;font-size:19px;flex-shrink:0}.shortcut strong{font-size:13px}.muted{font-size:11px;color:var(--muted);margin-top:4px}.fakecard{border-radius:16px;background:linear-gradient(135deg,#7800c8,#4c087b);color:white;padding:19px;height:165px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.fakecard:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff25;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 22px #ffffff0a,0 0 0 45px #ffffff08}.cardbrand{font-size:18px;font-weight:850}.cardnum{font-size:17px;letter-spacing:2px}.cardbottom{display:flex;justify-content:space-between;align-items:end;font-size:10px}.cardbottom b{font-size:17px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row strong{font-size:13px}.amount{font-size:13px;font-weight:800;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}.notice{font-size:10px;line-height:1.5;color:#70521b;background:#fff8e6;border:1px solid #f1e5c5;border-radius:12px;padding:11px;margin:15px 0}.page{display:none}.page.active{display:block}.page-title{font-size:23px;font-weight:800;margin:20px 2px 5px}.page-sub{font-size:12px;color:var(--muted);margin:0 2px 14px}
+nav{position:fixed;z-index:3;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));max-width:540px;margin:auto}nav button{border:0;background:none;color:#8a8a90;font-size:10px;font-weight:700;min-width:64px}nav button span{display:block;font-size:21px;margin-bottom:4px}nav button.active{color:var(--purple)}.primary,.secondary,.danger{border:0;border-radius:24px;padding:14px;width:100%;font-size:13px;font-weight:800;margin-top:9px}.primary{background:var(--purple);color:white}.secondary{background:#f1e6f8;color:var(--purple)}.danger{background:#fff0f1;color:var(--red)}input,select{width:100%;border:1px solid #e4e4e8;border-radius:11px;padding:13px;font-size:15px;margin:7px 0 12px;background:white;color:var(--ink)}.modal{display:none;position:fixed;inset:0;background:#160b20a8;z-index:5;align-items:flex-end;justify-content:center;padding:12px}.dialog{background:white;border-radius:22px 22px 16px 16px;padding:22px;width:100%;max-width:510px}.dialog h2{font-size:19px;margin:0 0 7px}.dialog p{font-size:12px;color:var(--muted);margin:0 0 12px}.close{float:right;border:0;background:#f2edf5;border-radius:50%;width:30px;height:30px;font-size:18px}.toast{display:none;position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#24172c;color:white;padding:12px 17px;border-radius:30px;font-size:12px;z-index:8;white-space:nowrap;box-shadow:0 5px 18px #0002}.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:600px){body{padding:16px 0}.app{border-radius:22px;overflow:hidden;box-shadow:0 10px 40px #28153818}nav{bottom:16px;border-radius:0 0 22px 22px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
  <div class="headrow">
-  <div class="profile"><div class="avatar">R</div><div class="brand">roxosim</div></div>
+  <div class="profile"><div class="avatar">N</div><div><div class="brand">roxosim</div><div class="demo">SIMULADOR</div></div></div>
   <div class="header-icons"><button class="iconbtn" aria-label="Ajuda" onclick="toast('Central de ajuda demonstrativa')">ⓘ</button><button class="iconbtn" aria-label="Notificações" onclick="toast('Você não tem notificações')">♧</button></div>
  </div>
- <div class="greeting">Olá, pessoa!</div>
- <div class="balance-label"><span>Saldo disponível</span><button class="iconbtn" onclick="toggleBalance()" id="eye">◉</button></div>
+ <div class="greeting">Olá!</div>
+ <div class="balance-label"><span>Saldo na conta</span><button class="iconbtn" onclick="toggleBalance()" id="eye">◉</button></div>
  <div class="balance" id="balance">R$ 1.250,00</div>
  <div class="header-foot">Saldo fictício • atualizado agora</div>
 </header>
@@ -55,20 +37,20 @@ input,select{width:100%;border:1px solid #e4dce9;border-radius:11px;padding:13px
    <button onclick="go('cards')"><i>▣</i>Cartões</button>
   </div>
   <div class="panel">
-   <div class="panel-head"><h3>Atalhos</h3><span class="muted">Acesso rápido</span></div>
-   <div class="shortcut" onclick="openTx('pix')" role="button"><div class="bubble">◇</div><div><strong>Fazer um Pix</strong><div class="muted">Transferência fictícia instantânea</div></div><span>›</span></div>
-   <div class="shortcut" onclick="openTx('add')" role="button"><div class="bubble">＋</div><div><strong>Depositar dinheiro</strong><div class="muted">Adicionar saldo de demonstração</div></div><span>›</span></div>
+   <div class="panel-head"><h3>Acesso rápido</h3><span class="muted">Acesso rápido</span></div>
+   <div class="shortcut" onclick="openTx('pix')" role="button"><div class="bubble">◇</div><div><strong>Fazer Pix</strong><div class="muted">Transferência fictícia instantânea</div></div><span>›</span></div>
+   <div class="shortcut" onclick="openTx('add')" role="button"><div class="bubble">＋</div><div><strong>Adicionar dinheiro</strong><div class="muted">Adicionar saldo de demonstração</div></div><span>›</span></div>
    <div class="shortcut" onclick="go('account')" role="button"><div class="bubble">▤</div><div><strong>Ver extrato</strong><div class="muted">Acompanhe suas movimentações</div></div><span>›</span></div>
   </div>
   <div class="panel">
-   <div class="panel-head"><h3>Meus cartões</h3><button class="link" onclick="go('cards')">Ver cartões ›</button></div>
+   <div class="panel-head"><h3>Cartões</h3><button class="link" onclick="go('cards')">Ver cartões ›</button></div>
    <div class="fakecard"><div class="cardbrand">roxosim</div><div class="cardnum">•••• &nbsp; •••• &nbsp; •••• &nbsp; 7316</div><div class="cardbottom"><span>CLIENTE DEMONSTRAÇÃO<br><b>VIRTUAL</b></span><b>RS</b></div></div>
    <div class="muted">Cartão ilustrativo, sem função de pagamento.</div>
   </div>
-  <div class="panel"><div class="panel-head"><h3>Últimas movimentações</h3><button class="link" onclick="go('account')">Ver extrato ›</button></div><div id="recent"></div></div>
+  <div class="panel"><div class="panel-head"><h3>Últimas atividades</h3><button class="link" onclick="go('account')">Ver extrato ›</button></div><div id="recent"></div></div>
  </section>
  <section class="page" id="cards">
-  <div class="page-title">Meus cartões</div><p class="page-sub">Gerencie seus cartões de demonstração.</p>
+  <div class="page-title">Cartões</div><p class="page-sub">Gerencie seus cartões de demonstração.</p>
   <div class="panel"><div class="panel-head"><h3>Cartão virtual</h3><span class="muted" id="cardStatus">Ativo (simulado)</span></div>
    <div class="fakecard"><div class="cardbrand">roxosim</div><div class="cardnum">•••• &nbsp; •••• &nbsp; •••• &nbsp; 7316</div><div class="cardbottom"><span>CLIENTE DEMONSTRAÇÃO<br><b>VIRTUAL</b></span><b>RS</b></div></div>
    <button class="secondary" onclick="toggleCard()" id="lockBtn">Bloquear cartão (simulação)</button>
@@ -77,8 +59,8 @@ input,select{width:100%;border:1px solid #e4dce9;border-radius:11px;padding:13px
   <div class="panel"><h3>Cartão físico</h3><p class="muted">Ainda não existe cartão físico neste simulador.</p><button class="primary" onclick="toast('Pedido de cartão apenas demonstrativo!')">Solicitar cartão fictício</button></div>
  </section>
  <section class="page" id="account">
-  <div class="page-title">Conta</div><p class="page-sub">Seu espaço financeiro demonstrativo.</p>
-  <div class="panel"><div class="muted">Saldo disponível</div><div class="balance" style="font-size:28px;color:var(--p)" id="accountBalance">R$ 1.250,00</div><button class="primary" onclick="openTx('add')">＋ Adicionar dinheiro fictício</button></div>
+  <div class="page-title">Minha conta</div><p class="page-sub">Informações da sua conta de demonstração.</p>
+  <div class="panel"><div class="muted">Saldo na conta</div><div class="balance" style="font-size:28px;color:var(--p)" id="accountBalance">R$ 1.250,00</div><button class="primary" onclick="openTx('add')">＋ Adicionar dinheiro fictício</button></div>
   <div class="panel"><h3>Minha conta</h3>
    <div class="row"><div><strong>Tipo de conta</strong><div class="muted">Conta de demonstração</div></div><span>›</span></div>
    <div class="row"><div><strong>Instituição</strong><div class="muted">RoxoSim (não é banco)</div></div><span>›</span></div>
@@ -115,3 +97,10 @@ function clearHistory(){if(!confirm('Limpar o histórico fictício?'))return;tra
 renderBalance();renderHistory();
 </script>
 </body></html>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+</script>

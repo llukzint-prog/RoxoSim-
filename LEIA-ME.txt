@@ -1,18 +1,4 @@
-ROXOSIM — PACOTE DO APLICATIVO
-
-Conteúdo:
-- index.html: simulador completo
-- manifest.webmanifest: nome, cores e configuração de instalação
-- icon-192.png e icon-512.png: ícones do app
-- service-worker.js: suporte básico offline após instalação
-
-IMPORTANTE:
-RoxoSim é um simulador fictício e independente. Não é o Nubank e não realiza operações bancárias reais.
-
-COMO INSTALAR COMO ÍCONE NO ANDROID:
-1. Publique esta pasta em um serviço de hospedagem HTTPS (por exemplo, GitHub Pages).
-2. Abra o endereço publicado no Chrome do Android.
-3. Toque no menu ⋮ e escolha "Instalar app" ou "Adicionar à tela inicial".
-4. Confirme. O ícone RoxoSim aparecerá na tela inicial.
-
-Abrir o index.html diretamente permite usar o simulador no navegador, mas não garante a instalação como aplicativo. A instalação PWA exige hospedagem HTTPS.
+RoxoSim é um simulador financeiro fictício e independente.
+Interface roxa inspirada em aplicativos de bancos digitais, sem vínculo com Nubank.
+Não oferece conta, Pix, cartão ou transações reais.
+Para atualizar o GitHub Pages, envie todos os arquivos desta pasta para a raiz do repositório e confirme as alterações.
