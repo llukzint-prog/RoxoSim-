@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RoxoSim • Banco demonstrativo</title>
+<style>
+:root{--p:#7027b8;--p2:#4b1684;--bg:#f5f2f8;--ink:#21172a;--muted:#786f80;--line:#ece6f0;--green:#16834c;--red:#bd3c4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer}
+.app{max-width:540px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:86px}
+header{background:linear-gradient(145deg,#7027b8,#42116f);color:white;padding:22px 20px 25px;border-radius:0 0 25px 25px}
+.headrow{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:23px;letter-spacing:-.7px}.demo{font-size:9px;font-weight:900;letter-spacing:1px;border:1px solid #ffffff88;border-radius:20px;padding:7px 10px}
+.profile{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#ffffff25;display:grid;place-items:center;font-weight:800}
+.header-icons{display:flex;gap:17px;font-size:21px}.iconbtn{border:0;background:transparent;color:inherit;font-size:21px;padding:3px}
+.greeting{margin-top:25px;font-size:14px;opacity:.9}.balance-label{display:flex;justify-content:space-between;align-items:center;margin-top:19px;font-size:13px;opacity:.9}.balance{font-size:35px;font-weight:850;letter-spacing:-1px;margin-top:5px}.header-foot{font-size:11px;opacity:.76;margin-top:5px}
+main{padding:16px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:2px}
+.quick button{background:white;border:0;border-radius:16px;padding:13px 4px 12px;box-shadow:0 3px 12px #2613330a;color:var(--ink);font-size:11px;font-weight:750}
+.quick i{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:50%;background:#f1e8f8;color:var(--p);font-style:normal;font-size:21px}
+.panel{background:white;border-radius:18px;padding:17px;margin-top:15px;box-shadow:0 3px 13px #26133309}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel h3{font-size:15px;margin:0}.link{border:0;background:none;color:var(--p);font-weight:800;font-size:12px}
+.shortcut{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}.shortcut:last-child{border:0;padding-bottom:0}.bubble{width:39px;height:39px;border-radius:13px;background:#f3edf8;color:var(--p);display:grid;place-items:center;font-size:18px}.shortcut strong{font-size:13px}.muted{font-size:11px;color:var(--muted);margin-top:4px}
+.fakecard{border-radius:17px;background:linear-gradient(130deg,#6825a9,#35105d);color:white;padding:18px;height:164px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.fakecard:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 22px #ffffff0a,0 0 0 45px #ffffff08}
+.cardbrand{font-size:19px;font-weight:900}.cardnum{font-size:17px;letter-spacing:2px}.cardbottom{display:flex;justify-content:space-between;align-items:end;font-size:11px}.cardbottom b{font-size:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row strong{font-size:13px}.amount{font-size:13px;font-weight:850;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}
+.notice{font-size:10px;line-height:1.45;color:#725b17;background:#fff8df;border:1px solid #f0e3b1;border-radius:12px;padding:11px;margin:15px 0}
+.page{display:none}.page.active{display:block}.page-title{font-size:22px;font-weight:850;margin:10px 2px 5px}.page-sub{font-size:12px;color:var(--muted);margin:0 2px 14px}
+nav{position:fixed;z-index:3;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));max-width:540px;margin:auto}
+nav button{border:0;background:none;color:#83798c;font-size:10px;font-weight:750;min-width:64px}nav button span{display:block;font-size:21px;margin-bottom:4px}nav button.active{color:var(--p)}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:14px;width:100%;font-size:13px;font-weight:850;margin-top:9px}.primary{background:var(--p);color:white}.secondary{background:#f2eaf8;color:var(--p)}.danger{background:#fff0f1;color:var(--red)}
+input,select{width:100%;border:1px solid #e4dce9;border-radius:11px;padding:13px;font-size:15px;margin:7px 0 12px;background:white;color:var(--ink)}
+.modal{display:none;position:fixed;inset:0;background:#160b20a8;z-index:5;align-items:flex-end;justify-content:center;padding:12px}.dialog{background:white;border-radius:22px 22px 16px 16px;padding:22px;width:100%;max-width:510px}.dialog h2{font-size:19px;margin:0 0 7px}.dialog p{font-size:12px;color:var(--muted);margin:0 0 12px}.close{float:right;border:0;background:#f2edf5;border-radius:50%;width:30px;height:30px;font-size:18px}
+.toast{display:none;position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#24172c;color:white;padding:12px 17px;border-radius:30px;font-size:12px;z-index:8;white-space:nowrap;box-shadow:0 5px 18px #0002}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:600px){body{padding:16px 0}.app{border-radius:24px;overflow:hidden;box-shadow:0 10px 40px #28153818}nav{bottom:16px;border-radius:0 0 24px 24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="headrow">
+  <div class="profile"><div class="avatar">R</div><div class="brand">roxosim</div></div>
+  <div class="header-icons"><button class="iconbtn" aria-label="Ajuda" onclick="toast('Central de ajuda demonstrativa')">ⓘ</button><button class="iconbtn" aria-label="Notificações" onclick="toast('Você não tem notificações')">♧</button></div>
+ </div>
+ <div class="greeting">Olá, pessoa!</div>
+ <div class="balance-label"><span>Saldo disponível</span><button class="iconbtn" onclick="toggleBalance()" id="eye">◉</button></div>
+ <div class="balance" id="balance">R$ 1.250,00</div>
+ <div class="header-foot">Saldo fictício • atualizado agora</div>
+</header>
+<main>
+ <section class="page active" id="home">
+  <div class="quick">
+   <button onclick="openTx('pix')"><i>◇</i>Pix</button>
+   <button onclick="openTx('add')"><i>＋</i>Adicionar</button>
+   <button onclick="openTx('withdraw')"><i>↗</i>Retirar</button>
+   <button onclick="go('cards')"><i>▣</i>Cartões</button>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h3>Atalhos</h3><span class="muted">Acesso rápido</span></div>
+   <div class="shortcut" onclick="openTx('pix')" role="button"><div class="bubble">◇</div><div><strong>Fazer um Pix</strong><div class="muted">Transferência fictícia instantânea</div></div><span>›</span></div>
+   <div class="shortcut" onclick="openTx('add')" role="button"><div class="bubble">＋</div><div><strong>Depositar dinheiro</strong><div class="muted">Adicionar saldo de demonstração</div></div><span>›</span></div>
+   <div class="shortcut" onclick="go('account')" role="button"><div class="bubble">▤</div><div><strong>Ver extrato</strong><div class="muted">Acompanhe suas movimentações</div></div><span>›</span></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h3>Meus cartões</h3><button class="link" onclick="go('cards')">Ver cartões ›</button></div>
+   <div class="fakecard"><div class="cardbrand">roxosim</div><div class="cardnum">•••• &nbsp; •••• &nbsp; •••• &nbsp; 7316</div><div class="cardbottom"><span>CLIENTE DEMONSTRAÇÃO<br><b>VIRTUAL</b></span><b>RS</b></div></div>
+   <div class="muted">Cartão ilustrativo, sem função de pagamento.</div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>Últimas movimentações</h3><button class="link" onclick="go('account')">Ver extrato ›</button></div><div id="recent"></div></div>
+ </section>
+ <section class="page" id="cards">
+  <div class="page-title">Meus cartões</div><p class="page-sub">Gerencie seus cartões de demonstração.</p>
+  <div class="panel"><div class="panel-head"><h3>Cartão virtual</h3><span class="muted" id="cardStatus">Ativo (simulado)</span></div>
+   <div class="fakecard"><div class="cardbrand">roxosim</div><div class="cardnum">•••• &nbsp; •••• &nbsp; •••• &nbsp; 7316</div><div class="cardbottom"><span>CLIENTE DEMONSTRAÇÃO<br><b>VIRTUAL</b></span><b>RS</b></div></div>
+   <button class="secondary" onclick="toggleCard()" id="lockBtn">Bloquear cartão (simulação)</button>
+   <button class="secondary" onclick="toast('Dados completos não são exibidos neste cartão fictício.')">Ver dados do cartão</button>
+  </div>
+  <div class="panel"><h3>Cartão físico</h3><p class="muted">Ainda não existe cartão físico neste simulador.</p><button class="primary" onclick="toast('Pedido de cartão apenas demonstrativo!')">Solicitar cartão fictício</button></div>
+ </section>
+ <section class="page" id="account">
+  <div class="page-title">Conta</div><p class="page-sub">Seu espaço financeiro demonstrativo.</p>
+  <div class="panel"><div class="muted">Saldo disponível</div><div class="balance" style="font-size:28px;color:var(--p)" id="accountBalance">R$ 1.250,00</div><button class="primary" onclick="openTx('add')">＋ Adicionar dinheiro fictício</button></div>
+  <div class="panel"><h3>Minha conta</h3>
+   <div class="row"><div><strong>Tipo de conta</strong><div class="muted">Conta de demonstração</div></div><span>›</span></div>
+   <div class="row"><div><strong>Instituição</strong><div class="muted">RoxoSim (não é banco)</div></div><span>›</span></div>
+   <div class="row"><div><strong>Chave Pix</strong><div class="muted">Não há chave Pix real cadastrada</div></div><span>›</span></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>Extrato completo</h3><button class="link" onclick="clearHistory()">Limpar</button></div><div id="history"></div></div>
+  <div class="panel"><h3>Preferências</h3><div class="shortcut" onclick="toggleBalance()"><div class="bubble">◉</div><div><strong>Ocultar/mostrar saldo</strong><div class="muted">Privacidade na tela</div></div><span>›</span></div><div class="shortcut" onclick="toast('Ajuda do RoxoSim: este app é apenas uma simulação.')"><div class="bubble">?</div><div><strong>Ajuda</strong><div class="muted">Sobre o simulador</div></div><span>›</span></div></div>
+ </section>
+ <div class="notice"><b>SIMULADOR INDEPENDENTE:</b> RoxoSim é um projeto fictício inspirado em interfaces de bancos digitais. Não é o Nubank nem outro banco. Não oferece conta, cartão, chave Pix ou pagamentos reais. Não informe senhas ou dados bancários.</div>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Início</button>
+ <button onclick="openTx('pix')"><span>$</span>Pix</button>
+ <button data-page="cards" onclick="go('cards')"><span>▣</span>Cartões</button>
+ <button data-page="account" onclick="go('account')"><span>▱</span>Conta</button>
+</nav>
+</div>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeTx()">×</button><h2 id="txTitle">Movimentação</h2><p id="txHint">Simulação financeira.</p><label class="muted" for="value">Valor em reais</label><input id="value" type="number" min=".01" max="100000" step=".01" placeholder="0,00"><label class="muted" for="desc">Descrição (opcional)</label><input id="desc" maxlength="40" placeholder="Ex.: mesada, lanche..."><button class="primary" onclick="submitTx()">Confirmar simulação</button><button class="secondary" onclick="closeTx()">Cancelar</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+let balance=1250, mode='pix', hidden=false, locked=false, transactions=[{name:'Saldo inicial',value:1250,type:'add',date:'Agora'}];
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='account')renderHistory()}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2300)}
+function toggleBalance(){hidden=!hidden;renderBalance()}
+function renderBalance(){let v=hidden?'••••••':money(balance);document.getElementById('balance').textContent=v;document.getElementById('accountBalance').textContent=v;document.getElementById('eye').textContent=hidden?'◎':'◉'}
+function renderHistory(){let markup='';transactions.forEach(t=>{let plus=t.type==='add';markup+=`<div class="row"><div><strong>${escapeText(t.name)}</strong><div class="muted">${t.date} • simulação</div></div><span class="amount ${plus?'positive':'negative'}">${plus?'+':'−'} ${money(t.value)}</span></div>`});document.getElementById('history').innerHTML=markup||'<div class="empty">Nenhuma movimentação registrada.</div>';document.getElementById('recent').innerHTML=transactions.slice(0,3).map(t=>`<div class="row"><div><strong>${escapeText(t.name)}</strong><div class="muted">${t.date}</div></div><span class="amount ${t.type==='add'?'positive':'negative'}">${t.type==='add'?'+':'−'} ${money(t.value)}</span></div>`).join('')||'<div class="empty">Sem movimentações.</div>'}
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openTx(m){mode=m;let titles={add:'Adicionar dinheiro',withdraw:'Retirar dinheiro',pix:'Fazer Pix simulado'};let hints={add:'O valor será acrescentado ao seu saldo fictício.',withdraw:'O valor será descontado do seu saldo fictício.',pix:'Informe o valor e uma descrição. Nenhum Pix real será enviado.'};document.getElementById('txTitle').textContent=titles[m];document.getElementById('txHint').textContent=hints[m];document.getElementById('value').value='';document.getElementById('desc').value='';document.getElementById('modal').style.display='flex'}
+function closeTx(){document.getElementById('modal').style.display='none'}
+function submitTx(){let n=Number(document.getElementById('value').value);let d=document.getElementById('desc').value.trim();if(!Number.isFinite(n)||n<=0||n>100000){toast('Informe um valor válido até R$ 100.000.');return}if(mode!=='add'&&n>balance){toast('Saldo fictício insuficiente.');return}balance+=mode==='add'?n:-n;let label=d||(mode==='add'?'Adição de saldo':mode==='withdraw'?'Retirada simulada':'Pix simulado');transactions.unshift({name:label,value:n,type:mode==='add'?'add':'out',date:new Date().toLocaleString('pt-BR',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})});renderBalance();renderHistory();closeTx();toast('Movimentação fictícia concluída!')}
+function toggleCard(){locked=!locked;document.getElementById('cardStatus').textContent=locked?'Bloqueado (simulado)':'Ativo (simulado)';document.getElementById('lockBtn').textContent=locked?'Desbloquear cartão (simulação)':'Bloquear cartão (simulação)';toast(locked?'Cartão fictício bloqueado.':'Cartão fictício desbloqueado.')}
+function clearHistory(){if(!confirm('Limpar o histórico fictício?'))return;transactions=[];renderHistory();toast('Histórico de demonstração limpo.')}
+renderBalance();renderHistory();
+</script>
+</body></html>
