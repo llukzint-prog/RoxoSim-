@@ -1,4 +1,4 @@
 RoxoSim é um simulador financeiro fictício e independente.
-Interface roxa inspirada em aplicativos de bancos digitais, sem vínculo com Nubank.
+Interface roxa original inspirada em aplicativos de bancos digitais, sem vínculo com qualquer banco.
 Não oferece conta, Pix, cartão ou transações reais.
 Para atualizar o GitHub Pages, envie todos os arquivos desta pasta para a raiz do repositório e confirme as alterações.
